@@ -101,6 +101,7 @@ document.getElementById("connectButton").onclick = async () => {
 //  Sends transaction using signer
 //  Displays transaction hash + confirmation
 document.getElementById("sendButton").onclick = async () => {
+
     try {
         const to = document.getElementById("toAddress").value; // recipient 
         const amount = document.getElementById("amountEth").value; // amount in ETH

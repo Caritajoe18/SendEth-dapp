@@ -1,37 +1,141 @@
+/* --- 1. CSS Variables for Easy Theming --- */
+:root {
+    --primary-color: #0b0b21;    /* Deep Muted Blue/Purple */
+    --secondary-color: #efeff5;  /* Light Muted Gray */
+    --accent-color: #ffcc00;     /* Gold Accent */
+    --background-dark: #1e1e2f;  /* Very Dark Background */
+    --text-light: #f0f0f5;       /* Light Text */
+    --error-color: #ff6b6b;      /* Error Red */
+    --success-color: #63c663;    /* Success Green */
+}
+
+/* Apply Dark Theme to the Body and set up Flexbox for centering */
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-dark);
+    color: var(--text-light);
     margin: 0;
-    padding: 2rem;
-  }
-  
-  .container {
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    max-width: 500px;
-    margin: auto;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  }
-  
-  button {
-    margin: 0.5rem 0;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 5px;
-    background: #007bff;
-    color: white;
-    cursor: pointer;
-  }
-  
-  button:hover {
-    background: #0056b3;
-  }
-  
-  input {
+    padding: 20px;
+    min-height: 100vh;
+    display: flex; /* Enable Flexbox for vertical centering */
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Main Container for the DApp Card */
+.container {
+    background-color: var(--primary-color);
+    padding: 2.5rem;
+    border-radius: 12px;
+    max-width: 90%; /* Responsive max width */
+    width: 450px; /* Base width */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Stronger, modern shadow */
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+h2 {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+/* --- 2. Input and Display Elements --- */
+input {
     display: block;
     width: 100%;
-    margin: 0.5rem 0;
+    margin: 0.75rem 0;
+    padding: 0.75rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    background-color: #2b2b40; /* Darker input background */
+    color: var(--text-light);
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+/* Status and Display Areas */
+#account, #balance, #sendStatus, #voteStatus {
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
     padding: 0.5rem;
-  }
-  
+    border-radius: 4px;
+    word-wrap: break-word; /* Ensure long addresses wrap */
+}
+
+/* Theming for status messages */
+#sendStatus, #voteStatus {
+    font-weight: bold;
+    color: var(--error-color);
+}
+/* You'll need to use JS to dynamically apply a class for success, e.g., if(success) element.classList.add('status-success') */
+.status-success {
+    color: var(--success-color);
+}
+
+/* General Button Styling */
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--accent-color);
+    color: var(--background-dark); /* Dark text on bright accent */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, transform 0.1s;
+    flex-grow: 1; /* Allow buttons to grow in flex containers */
+    margin: 0.5rem; /* Add margin around buttons */
+}
+
+button:hover {
+    background-color: #e5b700; /* Slightly darker gold on hover */
+    transform: translateY(-1px); /* Little lift effect */
+}
+
+/* Connect button should be primary action */
+#connectButton {
+    background-color: var(--success-color);
+    color: white;
+}
+#connectButton:hover {
+    background-color: #55a855;
+}
+
+/* Flexbox for grouping buttons (e.g., Vote 1 and Vote 2) */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px; /* Spacing between buttons */
+    margin-top: 1rem;
+}
+
+/* --- 4. Responsiveness (Mobile First) --- */
+/* For smaller screens, stack the buttons vertically */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        /* Remove align-items: center; on small screens to let content start at the top */
+        align-items: flex-start; 
+    }
+
+    .container {
+        padding: 1.5rem;
+        max-width: 100%;
+        margin-top: 10px;
+    }
+
+    /* Stack the button groups */
+    .button-group {
+        flex-direction: column;
+    }
+    
+    button {
+        width: 100%;
+        margin: 0.25rem 0; /* Adjust vertical margin when stacked */
+    }
+}
