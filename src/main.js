@@ -1,7 +1,8 @@
 import { ethers } from "ethers";
 
 // contract info
-const CONTRACT_ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS;
+const CONTRACT_ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS || "0x35cd167FA931C6c5E07AbB2621846FC35D54baD6"; //project stake contract
+
 const CONTRACT_ABI = [
     "function vote(uint proposal) external",
     "function giveRightToVote(address voter) external",
@@ -11,7 +12,7 @@ const CONTRACT_ABI = [
     "function proposals(uint) public view returns (string memory name, uint voteCount)",
     "function chairperson() public view returns (address)",
     "function voters(address) public view returns (uint weight, bool voted, address delegate, uint vote)"
-  ];
+];
 // Global variables for Ethereum provider (MetaMask) and signer (active account)
 let provider, signer;
 
