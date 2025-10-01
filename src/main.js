@@ -3,8 +3,15 @@ import { ethers } from "ethers";
 // contract info
 const CONTRACT_ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS;
 const CONTRACT_ABI = [
-    "function vote(uint8 proposal) external"
-];
+    "function vote(uint proposal) external",
+    "function giveRightToVote(address voter) external",
+    "function delegate(address to) external",
+    "function winningProposal() public view returns (uint)",
+    "function winnerName() external view returns (string memory)",
+    "function proposals(uint) public view returns (string memory name, uint voteCount)",
+    "function chairperson() public view returns (address)",
+    "function voters(address) public view returns (uint weight, bool voted, address delegate, uint vote)"
+  ];
 // Global variables for Ethereum provider (MetaMask) and signer (active account)
 let provider, signer;
 
@@ -114,14 +121,14 @@ document.getElementById("sendButton").onclick = async () => {
     }
 };
 
-// vote 1
+// vote 1 targeting index 0 (the first proposal)
 document.getElementById("vote1").onclick = async () => {
-    await vote(1);
+    await vote(0);
 };
 
 // vote 2
 document.getElementById("vote2").onclick = async () => {
-    await vote(2);
+    await vote(1);
 };
 
 
